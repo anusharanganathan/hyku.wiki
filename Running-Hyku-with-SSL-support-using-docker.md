@@ -1,6 +1,7 @@
  * Need to define the following environment variables
     - DOMAIN_NAME
     - TENANTS
+    - EMAIL
 
 * Docker will create a self-signed certificate and configure Nginx to use these
 * Certbot will create a certificate if it is able to verify the domain.If successful
