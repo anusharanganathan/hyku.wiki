@@ -25,3 +25,5 @@
     * DOMAIN <br/>
     The default host for hyku admin and it's tenants <br/><br/>
 
+---
+Next: [Testing shibboleth with a new identity provider](https://github.com/anusharanganathan/hyku/wiki/Testing-shibboleth-with-a-new-identity-provider)
