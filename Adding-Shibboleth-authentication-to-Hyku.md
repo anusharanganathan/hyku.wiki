@@ -148,3 +148,6 @@ rails g migration AddColumnsToUsers provider uid
 rake db:migrate
 ```
 This will generate the database migration similar to [here](https://github.com/anusharanganathan/hyku/blob/ssl_test/db/migrate/20180817134527_add_columns_to_users.rb)
+
+---
+Next: [Configuration options for Nginx, Certbot and Shibboleth using Docker](https://github.com/anusharanganathan/hyku/wiki/Configuration-options-for-Nginx,-Certbot-and-Shibboleth-using-Docker)
