@@ -1,5 +1,4 @@
-## Using docker with NGinx, self-signed certificates and Certbot CA
-
+# Configuration options
 1. Define the following environment variables in [docker/web_server_env.sh](https://github.com/anusharanganathan/hyku/commit/6c79fc73e1fe429b560d2c733cf3d9723e0a23c6) <br/><br/>
     * DOMAIN <br/>
     The default host for hyku and it's tenants <br/><br/>
