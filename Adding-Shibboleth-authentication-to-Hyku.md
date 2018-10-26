@@ -16,6 +16,8 @@ There are two steps to setting up Shibboleth
 We decided to install [Shibboleth](https://www.shibboleth.net/products/service-provider/) with [NGinx](https://www.nginx.com/), rather than Apache, along with the use of [Let's Encrypt](https://letsencrypt.org/) as
 the certificate authority to generate SSL certificates for the web service.
 
+_Note: If you would like to use Apache, See [Julie Allinson](https://github.com/geekscruff)'s notes at https://github.com/research-technologies/leaf_addons/wiki/Shibboleth-Setup_
+
 [nginx-http-shibboleth](https://github.com/nginx-shib/nginx-http-shibboleth) is a module that allows Nginx to work with Shibboleth, by way of Shibboleth's FastCGI authorizer. The repository has lots of information on how to integrate the module with Nginx and the configuration options available.
 
 ## Docker 
@@ -29,6 +31,19 @@ which was built in 2015 with an earlier version of Nginx.
 
 ## Docker image
 The new docker image has been tagged as version 1.0 and published in dockerhub : https://registry.hub.docker.com/u/anusha3/nginx-shibboleth-certbot/
+
+## Running Hyku with nginx
+ 
+Changes made to the [docker-compose file]()
+* Replaced the load balancer (lb) with a [web_server container](https://github.com/anusharanganathan/hyku/blob/ssl_test/docker-compose.yml#L191) running nginx, certbot and shibboleth, the nginx and shibboleth services managed by supervisor
+* This supports both a production and development environment. A self-signed certificate is installed for a dev environment while a certificate issued by the Let's Encrypt certificate authority is installed for production.
+* The container takes care of renewing certificates when due
+* For configuration settings see [wiki](https://github.com/anusharanganathan/hyku/wiki/Configuration-options-for-Nginx,-Certbot-and-Shibboleth-using-Docker)
+
+To start the container
+```
+docker-compose up -d
+```
 
 # Make Shibboleth and Hyku work together
 
