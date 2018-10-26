@@ -40,7 +40,26 @@ Changes made to the [docker-compose file]()
 * The container takes care of renewing certificates when due
 * For configuration settings see [wiki](https://github.com/anusharanganathan/hyku/wiki/Configuration-options-for-Nginx,-Certbot-and-Shibboleth-using-Docker)
 
-To start the container
+## The web-server container
+The docker container for the web server does the following 
+
+1. Add the correct configuration options to NGinx
+2. Create a self-signed certificate and configure Nginx to use it 
+3. Create a certificate with certbot (if the domain can be verified). If successful
+    * Nginx.conf will be updated to use these new certificates
+    * Nginx will be reloaded
+    * A cron job will be created to run twice a day to renew the certificate if needed
+        - If successful, Nginx will be reloaded
+    * When a new tenant is created, the following steps needs to be taken
+        - Update the env file and add the tenant to the variable
+        - You would need to restart the web_server container
+4. Setup Shibboleth
+    * Docker will look for a certificate (sp-cert.pem) and key (sp-key.pem) in docker/shibboleth directory. If no certificate and key is found, shibboleth will create a new certificate and key. 
+        - Note: When this happens, the idp will need to modify your settings in their environment before you can authenticate with the idp
+5. Start supervisor
+    * Supervisor is used to manage the shibboleth services (shibauthorizer, shibresponder and shibd) and nginx
+
+To get Hyku up and running
 ```
 docker-compose up -d
 ```
