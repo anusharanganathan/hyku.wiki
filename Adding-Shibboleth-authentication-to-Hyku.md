@@ -150,4 +150,10 @@ rake db:migrate
 This will generate the database migration similar to [here](https://github.com/anusharanganathan/hyku/blob/ssl_test/db/migrate/20180817134527_add_columns_to_users.rb)
 
 ---
+References:
+ * https://github.com/research-technologies/leaf_addons/wiki/Shibboleth-Setup
+ * https://github.com/nginx-shib/nginx-http-shibboleth
+ * https://github.com/criluc/docker-nginx-http-shibboleth
+
+---
 Next: [Configuration options for Nginx, Certbot and Shibboleth using Docker](https://github.com/anusharanganathan/hyku/wiki/Configuration-options-for-Nginx,-Certbot-and-Shibboleth-using-Docker)
