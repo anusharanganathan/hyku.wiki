@@ -25,6 +25,8 @@ Follow the guide on the testshib site to guide you through installation and conf
 
 Thanks to [Julie Allinson](https://github.com/geekscruff) for pointing to this useful service.
 
+**NOTE (Jan 2021)**: [testshib.org](http://www.testshib.org) is in transition and no longer provides this service. They suggest using [samltest.id](https://samltest.id/)
+
 ### Identity Attributes
 
 The user attributes that will be returned on successful login with the authentication response by the Shibboleth identity provider will depend on two things:
